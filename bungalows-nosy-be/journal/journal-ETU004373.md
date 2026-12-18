@@ -34,7 +34,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 15 | 18/12 15h46 | 3 | Préparation de la base temporaire pour la preuve de concurrence (3.3) | | Schéma minimal initialisé ; deux connexions PDO ouvertes sur le même fichier | Première étape ; scénarios de concurrence à ajouter |
 | 16 | 18/12 15h57 | 3 | Scénario sans verrou de la preuve de concurrence (3.3) | `c2b7a60` | Deux connexions lisent « libre », puis deux réservations concurrentes sont insérées | Script exécuté deux fois ; 2 réservations constatées à chaque exécution |
 | 17 | 18/12 16h06 | 3 | Scénario avec verrou de la preuve de concurrence (3.3) | `37c3ff4` | Le second client est bloqué, puis son nouvel essai voit l’occupation ; une réservation confirmée reste | Deux exécutions réussies ; comptes finaux 2 puis 1 |
-
+| 18 | 18/12 16h23 | 3 | Bonus B : déclencheur contre les chevauchements | `878f539` | Premier INSERT direct accepté ; second refusé avec `CHEVAUCHEMENT` | Essai sur base temporaire ; une ligne conservée |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
