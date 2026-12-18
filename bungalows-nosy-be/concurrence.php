@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -68,6 +69,51 @@ try {
     }
 
     echo "Sans verrou : $nombre réservations confirmées occupent les mêmes nuits.\n";
+
+    $connexion1->exec('DELETE FROM reservation');
+    if (!Disponibilite::estDisponible($connexion1, 1, $arrivee, $depart)
+        || !Disponibilite::estDisponible($connexion2, 1, $arrivee, $depart)) {
+        throw new RuntimeException('Le scénario protégé devait commencer avec un séjour libre.');
+    }
+
+    echo "Protégé : les deux connexions repartent d’un séjour libre.\n";
+    $connexion2->exec('PRAGMA busy_timeout = 100');
+    $connexion1->exec('BEGIN IMMEDIATE');
+    $inserer($connexion1, 'Client A verrou');
+
+    $demande = [
+        'id_bungalow' => 1,
+        'nom_client' => 'Client B verrou',
+        'email' => 'client.b.verrou@test.invalid',
+        'arrivee' => $arrivee,
+        'depart' => $depart,
+        'adultes' => 1,
+        'enfants' => 0,
+    ];
+    $pendantVerrou = Reservation::enregistrer($connexion2, $demande, '2026-12-18');
+    $erreurVerrou = implode(' ', $pendantVerrou['erreurs']);
+
+    if ($pendantVerrou['succes'] || !str_contains($erreurVerrou, 'base est occupée')) {
+        $connexion1->exec('ROLLBACK');
+        throw new RuntimeException('La tentative pendant le verrou devait être refusée pour base occupée.');
+    }
+
+    echo "Protégé : la seconde réservation est refusée pendant le verrou.\n";
+    $connexion1->exec('COMMIT');
+
+    $apresCommit = Reservation::enregistrer($connexion2, $demande, '2026-12-18');
+    if ($apresCommit['succes']
+        || !str_contains(implode(' ', $apresCommit['erreurs']), 'n’est pas disponible')) {
+        throw new RuntimeException('Après le commit, le service devait détecter le séjour occupé.');
+    }
+
+    $requete->execute(['depart' => $depart, 'arrivee' => $arrivee]);
+    $nombre = (int) $requete->fetchColumn();
+    if ($nombre !== 1) {
+        throw new RuntimeException("Une réservation confirmée était attendue, obtenu : $nombre.");
+    }
+
+    echo "Protégé : après le commit, l’occupation est détectée ; $nombre réservation confirmée.\n";
 } finally {
     $connexion1 = null;
     $connexion2 = null;
