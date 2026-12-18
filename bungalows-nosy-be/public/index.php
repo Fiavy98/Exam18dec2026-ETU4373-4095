@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -63,8 +64,20 @@ Flight::route('POST /devis', function (): void {
     page(['saisie' => $saisie, 'jour' => $jour, 'resultat' => $resultat]);
 });
 
+Flight::route('POST /reserver', function (): void {
+    $db = Base::ouvrir();
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $reservation = Reservation::enregistrer($db, $saisie, $jour);
+
+    $message = $reservation['succes']
+        ? ['type' => 'ok', 'texte' => 'Réservation confirmée (n° ' . $reservation['id'] . ').']
+        : ['type' => 'erreur', 'texte' => implode(' ', $reservation['erreurs'])];
+
+    page(['saisie' => $saisie, 'jour' => $jour, 'message' => $message]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
