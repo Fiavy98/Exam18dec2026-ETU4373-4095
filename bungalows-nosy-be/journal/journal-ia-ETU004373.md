@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 12h01 | Codex (GPT-6) | Implémenter et vérifier le comptage des conflits de réservation et de fermeture pour R2 | Gardée puis adaptée au schéma et aux tests du projet | Création de `Disponibilite::compterConflits()` avec intervalles stricts, paramètre optionnel d’ID ignoré et filtre `CONFIRMEE` | `php -l` réussi ; tests SQLite en mémoire sur occupation, départ/réouverture, fermeture, réservation annulée et ID ignoré | `0dd4719` |
-| 2 | | | | | | | |
+| 2 | 12h51 | Codex (GPT-6) | Ajouter taxe, total et acompte R11/R12 aux calculs du devis | Gardée et adaptée aux règles du TP | Ajout des calculs de taxe plafonnée à 7 nuits, total et acompte avec seuil de 7 jours | `php -l` réussi ; tests SQLite en mémoire des montants, seuils, plafond et arrondi | `112fa55` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
