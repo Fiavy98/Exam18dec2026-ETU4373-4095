@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\TarificationNuits;
@@ -125,6 +126,32 @@ Flight::route('POST /devis', function (): void {
             ? ['type' => 'ok', 'texte' => 'Demande acceptable.']
             : null,
     ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $jour = jourDuFormulaire();
+    $numero = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+    if ($numero === false) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue.']]);
+        return;
+    }
+
+    $resultat = Annulation::enregistrer(Base::ouvrir(), $numero, $jour);
+    if (!$resultat['succes']) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $resultat['erreurs'])]]);
+        return;
+    }
+
+    $montants = $resultat['montants'];
+    $formater = static fn (int $montant): string => number_format($montant, 0, ',', ' ') . ' Ar';
+    $texte = sprintf(
+        'Réservation annulée. Pénalité de %s. Remboursement de %s. Reste dû de %s.',
+        $formater($montants['penalite']),
+        $formater($montants['remboursement']),
+        $formater($montants['reste_du'])
+    );
+    page(['message' => ['type' => 'ok', 'texte' => $texte]]);
 });
 
 Flight::start();
