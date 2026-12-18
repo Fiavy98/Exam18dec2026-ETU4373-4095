@@ -1,7 +1,7 @@
 # Notes du binôme
 
 **Binôme :** ANDRIAMITSINJO Maintso Fiavy Miroso (B) et RAMAROHAJAINA Eddy Ammi Prospere (A)
-**Groupe / classe :**
+**Groupe / classe :** A s5 P18
 
 ## Répartition du travail
 
