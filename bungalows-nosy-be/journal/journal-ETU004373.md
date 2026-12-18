@@ -17,8 +17,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 11h15 | 0 | Initialisation du journal | `1061ba2` | | |
-| 2 | 18/12 11h25 |0|Initialisation du note |`3632893`| | |
+| 1 | 18/12 11h15 | 0 | Initialisation du journal | `1061ba2` | Présence des journaux individuels dans le dépôt. | |
+| 2 | 18/12 11h25 | 0 | Initialisation de NOTES.md | `3632893` | Présence du fichier de notes dans le dépôt. | |
 | 3 | 18/12 12h01 | 1 | Disponibilité (R2) | `0dd4719` | Chevauchement et fermeture refusés ; départ et réouverture libres ; réservation annulée et ID ignorés | Comptage des deux types de conflits dans un SELECT paramétré |
 | 4 | 18/12 12h29 | 1 | Disponibilité dans le devis et essais croisés | `7f4c2d1` | Séjour occupé refusé ; réouverture acceptée ; demande invalide refusée avant R2 | Réponses HTTP 200 pour les trois cas ; validation exécutée avant le contrôle R2|
 | 5 | 18/12 12h36 | 2 | Remises et fidélité (R8 à R10) | `4f024de` | Seuils de durée vérifiés ; fidélité appliquée en basse saison et exclue en haute saison | Tests SQLite en mémoire réussis|
@@ -31,7 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 12 | 18/12 15h16 | 3 | Route `POST /reserver` (3.2) | `7533295` | Vanille réservée ; même demande refusée au second envoi | Essai HTTP local ; réservation de test supprimée |
 | 13 | 18/12 15h21 | 3 | Bouton de réservation après devis valide (3.2) | `ed2f764` | Devis valide : bouton affiché ; capacité dépassée : bouton absent | Essais HTTP locaux réussis |
 | 14 | 18/12 15h40 | 3 | Vérification intégrée de la réservation et de l’annulation (3.2) | `0151bfe` | Montants recalculés ; doublon refusé ; réservation annulée puis créneau repris | Essais HTTP avec les routes de B et A ; séjour annulé exclu de la fidélité |
-| 15 | 18/12 15h46 | 3 | Préparation de la base temporaire pour la preuve de concurrence (3.3) | | Schéma minimal initialisé ; deux connexions PDO ouvertes sur le même fichier | Première étape ; scénarios de concurrence à ajouter |
+| 15 | 18/12 15h46 | 3 | Préparation de la base temporaire pour la preuve de concurrence (3.3) | `1f7b08a` | Schéma minimal initialisé ; deux connexions PDO ouvertes sur le même fichier | Première étape ; scénarios de concurrence à ajouter |
 | 16 | 18/12 15h57 | 3 | Scénario sans verrou de la preuve de concurrence (3.3) | `c2b7a60` | Deux connexions lisent « libre », puis deux réservations concurrentes sont insérées | Script exécuté deux fois ; 2 réservations constatées à chaque exécution |
 | 17 | 18/12 16h06 | 3 | Scénario avec verrou de la preuve de concurrence (3.3) | `37c3ff4` | Le second client est bloqué, puis son nouvel essai voit l’occupation ; une réservation confirmée reste | Deux exécutions réussies ; comptes finaux 2 puis 1 |
 ## Relectures croisées
@@ -41,8 +41,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `9582370` | Validation R1/R3/R4 relue : dates contrôlées avant calcul, capacité des enfants arrondie au supérieur et limite de 30 nuits appliquée ; pas de correction relevée. | Aucune correction requise |
-| 2 | `9582370` | Première relecture effectuée avant l’ajout de R5 à R7. Les contributions tarifaires sont désormais réunies sur `dev`. | En attente |
-| 3 | | | |
+| 2 | `0dc5a80` | Vérification technique du devis intégré. La tarification de A et les montants de B sont cohérents sur les neuf devis de l’énoncé. | 16 tests HTTP réussis sur la version commune. |
+| 3 | `86644b8` | L’essai intégré consigné par Fiavy confirme que l’annulation libère le créneau, qui peut ensuite être réservé à nouveau. | `0151bfe` |
 
 ## Étiquettes de fin de niveau posées par moi
 

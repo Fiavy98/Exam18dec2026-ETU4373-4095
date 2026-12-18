@@ -18,6 +18,7 @@
 - `POST /devis` valide la demande, contrôle la disponibilité si elle est valide, puis affiche les refus ou les montants calculés.
 - `TarificationNuits` détermine la saison de chaque nuit, applique la majoration du vendredi et du samedi, puis retourne le détail, le sous-total et l’indicateur de haute saison.
 - `Devis` assemble les validations, la disponibilité, le prix des nuits, les remises, la taxe et l’acompte.
+- `Reservation` recalcule le devis et enregistre la réservation et son acompte sous une transaction SQLite ouverte par `BEGIN IMMEDIATE`.
 - `Annulation` calcule la pénalité, le remboursement et le reste dû à partir du net, du versement et de la saison de la nuit d’arrivée. La route `POST /annuler/@id` conserve la réservation et enregistre son statut annulé, les montants et la date.
 
 ## Cas limites repérés (au moins 5)
@@ -49,9 +50,25 @@ Une annulation le jour du départ ou après est refusée. La pénalité est arro
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. Deux séjours se chevauchent quand l’arrivée du premier est strictement avant le départ du second et que l’arrivée du second est strictement avant le départ du premier. Les quatre cas du tableau donnent respectivement non, oui, oui et oui.
+2. Un client qui part le 14 janvier libère le bungalow dans la journée. Un autre peut s’installer après le ménage et y passer la nuit du 14. Les deux clients n’occupent aucune nuit en commun.
+3. Dans le cas C, Faly pourrait obtenir 8 % de fidélité, mais la remise de durée de 10 % est plus avantageuse. On applique une seule remise. Dans le cas E, la présence d’au moins une nuit en haute saison rend la fidélité inapplicable dès le départ.
+4. La taxe s’applique aux sept premières nuits et aux adultes. Pour deux adultes et quatorze nuits, le calcul est de 7 × 2 × 2 000 Ar, soit 28 000 Ar.
+5. Le 14 juillet est en moyenne saison et le 15 juillet en haute saison. À 13 jours, le barème hors haute saison applique 30 %. Avec les seuils doublés, 13 jours correspondent au palier de 4 à 13 jours et donnent 70 %.
+6. Supprimer la ligne ferait perdre l’historique du séjour et la trace financière de l’annulation, dont le montant versé et le remboursement. Le statut ANNULEE libère le créneau tout en conservant ces informations.
+7. Sans verrou, A lit « libre », B lit « libre », A insère, puis B insère sur la base de sa première lecture. Avec BEGIN IMMEDIATE, la seconde connexion ne peut pas commencer sa transaction d’écriture tant que la première la détient. Une nouvelle tentative effectuée après le commit relit la disponibilité et voit le créneau occupé.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Un séjour de trois nuits en février pouvait produire un avertissement au calcul du devis.
+La variable du séjour minimal n’était initialisée que si une nuit déclenchait un seuil de haute saison.
+La lecture de cette variable restait donc possible sans valeur en basse ou moyenne saison.
+Le correctif initialise le minimum à une nuit avant de parcourir le séjour, puis le relève si une nuit l’exige.
+Le devis de Vanille du 4 au 7 février a ensuite donné 612 000 Ar de sous-total et le séjour de trois nuits à Noël a bien été refusé.
+
+## Captures du rendu
+
+- [Devis](captures/01-devis.png)
+- [Refus de capacité](captures/02-refus.png)
+- [Réservation confirmée](captures/03-reservation.png)
+- [Annulation](captures/04-annulation.png)
