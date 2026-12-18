@@ -1,30 +1,22 @@
-# Bungalows de Nosy Be : projet de départ
+# Bungalows de Nosy Be
 
-Projet de départ du TP Flight PHP. Les modifications à faire sont décrites dans `tp-etudiant.md`.
+Simulateur de devis, de réservation et d’annulation avec Flight PHP et SQLite.
 
 ## Démarrage
 
+Depuis le dossier `bungalows-nosy-be`, avec PHP et l’extension PDO SQLite :
+
 ```bash
 composer install
-php -S localhost:8000 -t public    # puis ouvrir http://localhost:8000
+php -S localhost:8000 -t public
 ```
 
-La base SQLite `data/bungalows.sqlite` est créée au premier appel, à partir de `schema.sql` et `seed.sql`.
-Pour repartir de zéro : supprimer ce fichier.
+Ouvrir http://localhost:8000. SQLite initialise les données de démonstration au premier appel.
 
-## Contenu
+## Vérification
 
-| Fichier | Rôle |
-|---|---|
-| `public/index.php` | Routes Flight : seule la page d'accueil existe |
-| `app/views/accueil.php` | Page unique |
-| `src/Base.php` | Connexion SQLite |
-| `src/Dates.php` | Petits outils de dates |
-| `schema.sql`, `seed.sql` | Tables et données de démonstration |
-| `NOTES.md` | Notes du binôme, à compléter |
-| `journal/modele-journal.md` | Modèle du journal de bord individuel : à copier en `journal/journal-ETU<numéro>.md` |
-| `journal/modele-journal-ia.md` | Modèle du journal d'usage de l'IA individuel : à copier en `journal/journal-ia-ETU<numéro>.md` |
+```bash
+php concurrence.php
+```
 
-## Dépôt public
-
-Le projet est hébergé sur un dépôt public (GitHub ou GitLab.com), un par binôme. Le dossier `journal/` y est envoyé avec le code, un journal par personne : poussez après chaque commit (`git push`), étiquettes comprises (`git push --tags`). La marche à suivre est dans `tp-etudiant.md`, section 1.3.
+Le script utilise sa propre base SQLite temporaire. Les résultats des essais, la table d’annulation et les réponses figurent dans [NOTES.md](NOTES.md). Les [journaux](journal/) et les [captures](captures/) accompagnent le rendu.
