@@ -18,6 +18,7 @@
 - `POST /devis` valide la demande, contrôle la disponibilité si elle est valide, puis affiche les refus ou les montants calculés.
 - `TarificationNuits` détermine la saison de chaque nuit, applique la majoration du vendredi et du samedi, puis retourne le détail, le sous-total et l’indicateur de haute saison.
 - `Devis` assemble les validations, la disponibilité, le prix des nuits, les remises, la taxe et l’acompte.
+- `Annulation` calcule la pénalité, le remboursement et le reste dû à partir du net, du versement et de la saison de la nuit d’arrivée. La route `POST /annuler/@id` conserve la réservation et enregistre son statut annulé, les montants et la date.
 
 ## Cas limites repérés (au moins 5)
 
@@ -35,9 +36,16 @@
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+La saison se détermine à partir de la nuit d’arrivée. Le nombre de jours se calcule de la date d’annulation à l’arrivée. Une valeur négative signifie que l’arrivée est passée.
+
+| Pénalité sur le net | Jours avant l’arrivée hors haute saison | Jours avant l’arrivée en haute saison |
+|---:|---|---|
+| 0 % | 14 et plus | 28 et plus |
+| 30 % | 7 à 13 | 14 à 27 |
+| 70 % | 2 à 6 | 4 à 13 |
+| 100 % | 0 ou 1, ou arrivée passée | 0 à 3, ou arrivée passée |
+
+Une annulation le jour du départ ou après est refusée. La pénalité est arrondie à l’ariary le plus proche, avec 0,5 arrondi vers le haut. Le remboursement vaut le maximum entre 0 et le montant versé moins la pénalité. Le reste dû vaut le maximum entre 0 et la pénalité moins le montant versé.
 
 ## Réponses aux questions
 
