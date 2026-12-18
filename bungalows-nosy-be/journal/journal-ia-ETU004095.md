@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAMAROHAJAINA Eddy Ammi Prospere
 **Numéro étudiant :** ETU4095
-**Binôme avec :**  ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
+**Binôme avec :** ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
 
 ## Règle
 
@@ -18,10 +18,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h17 | ChatGPT / GPT Luna | Analyser le projet et préparer les tâches, essais et étapes Git | Gardée pour le planning local | Préparation mise à jour selon les journaux déjà créés dans le dépôt | Comparaison avec le sujet et l'historique Git | `20a7640` (première tâche planifiée) |
+| 2 | 11h42 | ChatGPT / GPT Luna | Vérifier la tâche 0 et préparer mes journaux sans commit | Gardée pour la préparation | Lignes d'exemple retirées et lignes de préparation ajoutées | Chemins du dossier `journal/` et auteurs des commits contrôlés. Accueil testé en HTTP 200. | `650bbce` |
+| 3 | 11h58 | ChatGPT / GPT Luna | Aide au code et aux essais de R1 | Gardée | Création de `ValidationDemande.php` avec réutilisation de `Dates::lire()` | Date inexistante, format incomplet, arrivée passée, départ égal à l’arrivée et arrivée le jour même | `20a7640` |
+| 4 | 12h11 | ChatGPT / GPT Luna | Aide au code et aux tests de R3/R4 | Gardée | Ajout de `valider()` à la classe existante | Capacité de Vanille, 30 et 31 nuits, cumul des refus et priorité de la date invalide | `9582370` |
+| 5 | 12h25 | ChatGPT / GPT Luna | Aide à l’intégration de la route `POST /devis` | Gardée | Branchement des classes de validation et de disponibilité dans `public/index.php` | 23 cas HTTP vérifiés, dont les frontières des réservations et de la fermeture | `fb7e2ee` |
+| 6 | 12h46 | ChatGPT / GPT Luna | Aide au code et aux essais des saisons (R5) | Gardée | Ajout de `coefficientSaison()` dans `src/TarificationNuits.php` | Vérification automatisée des 731 dates de 2027 et 2028 | `59f3f21` |
+| 7 | 12h59 | ChatGPT | Aide au calcul du prix des nuits et de la majoration du week-end (R6) | Gardée | Ajout de `calculerNuits()`, du détail par nuit, du sous-total et de l’indicateur de haute saison | Six scénarios vérifiés, dont vendredi et samedi, le dimanche, un séjour à cheval sur deux années et l’arrondi à l’ariary | `2596b7b` |
+| 8 | | ChatGPT | Aide au calcul du séjour minimal et à l’affichage des refus dans le devis (R7) | Reprise avec correction | Ajout du minimum par nuit, affichage du détail et cumul des refus de durée minimale et d’indisponibilité. Initialisation à 1 nuit ajoutée après vérification. | 10 essais HTTP réussis après correction, dont le départ le 24 décembre et un séjour à la fois trop court et indisponible. | `ebe2fe9` |
 
 ## Bilan personnel (trois à cinq lignes)
 

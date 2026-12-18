@@ -1,34 +1,38 @@
 # Notes du binôme
 
-**Binôme :** ANDRIAMITSINJO Maintso Fiavy Miroso (A) et RAMAROHAJAINA Eddy Ammi Prospere (B)
+**Binôme :** ANDRIAMITSINJO Maintso Fiavy Miroso (B) et RAMAROHAJAINA Eddy Ammi Prospere (A)
 **Groupe / classe :**
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande (R1, R3, R4) et intégration du devis | Disponibilité (R2) |
+| 2 | Saisons, prix des nuits et séjour minimal (R5 à R7) | Remises, taxe et acompte (R8 à R12) |
+| 3 | Annulation (R13, R14) | Réservation sûre et preuve de concurrence (R9, R15) |
 
 ## Architecture choisie
 
-- `Base.php` : ouvre la base SQLite et initialise son schéma et ses données de démonstration.
-- `Dates.php` : valide, compare et parcourt les dates des séjours.
-- `ValidationDemande.php` : vérifie les dates, la capacité, les adultes et la durée maximale.
-- `Disponibilite.php` : compte les réservations confirmées et fermetures qui chevauchent le séjour.
-- `TarificationNuits.php` : calcule les prix par nuit, les saisons, le week-end et le minimum de séjour.
-- `Devis.php` : assemble validation, disponibilité, tarif, remise, taxe et acompte.
-- `Reservation.php` : recalcule le devis et enregistre la réservation dans une transaction immédiate.
+- `ValidationDemande` vérifie les dates par rapport au jour simulé, puis la durée, le nombre minimal d’adultes et la capacité du bungalow.
+- `Disponibilite` compte en SQLite les nuits en conflit avec une réservation confirmée ou une fermeture du bungalow.
+- `POST /devis` valide la demande, contrôle la disponibilité si elle est valide, puis affiche les refus ou les montants calculés.
+- `TarificationNuits` détermine la saison de chaque nuit, applique la majoration du vendredi et du samedi, puis retourne le détail, le sous-total et l’indicateur de haute saison.
+- `Devis` assemble les validations, la disponibilité, le prix des nuits, les remises, la taxe et l’acompte.
 
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | R2 | Deux séjours dont l'un finit le jour où l'autre commence (10→14 et 14→16) | Ils sont compatibles : arrivée incluse, départ exclu. Le chevauchement exige `arrivee_existante < depart_demandé` et `depart_existante > arrivee_demandée`. | SQLite en mémoire : Ylang 13–15 janvier compte les réservations en conflit ; 16–18 janvier, juste après le départ du 16, est libre. Vanille du 2 au 4 mars est refusé pendant la fermeture, 27 février–1er mars et 8–10 mars sont libres. |
-| 2| R8–R10 | Faly a 5 séjours terminés, mais le séjour demandé dure 7 nuits en basse saison | La fidélité à 8 % ne se cumule pas avec la remise de durée à 10 % ; seule la remise de durée est appliquée. Toute nuit haute saison exclut la fidélité. | Tests CLI : Faly à 7 nuits = durée 10 % ; Faly à 5 nuits en basse saison = fidélité 8 % ; Faly à 5 nuits avec haute saison = aucune remise fidélité. |
-| 3 | R15 | Refus métier ou erreur d’insertion après l’ouverture du verrou | La transaction est annulée avant le retour ou la propagation de l’erreur ; la connexion peut ensuite traiter une nouvelle demande. Un verrou déjà détenu produit un refus lisible sans insertion. | Tests SQLite : doublon et minimum refusés ; déclencheur de test provoquant une erreur puis nouvelle réservation acceptée ; seconde connexion refusée sous verrou puis reprise après libération. |
-| 4 | R9 | Une réservation terminée est enregistrée sans courriel | Un courriel vide n’identifie personne et ne doit pas transmettre de remise fidélité à un autre client sans courriel. | Test SQLite en mémoire : une réservation confirmée sans courriel est exclue du compteur ; les comptes Rakoto et Faly restent inchangés. |
+| 1 | R1 | Arrivée le jour simulé | Séjour accepté si le départ est strictement après l’arrivée | Jour et arrivée le 18/12/2026, départ le 19/12/2026 : OK |
+| 2 | R3 | Nombre impair d’enfants | Cinq enfants occupent trois places | Vanille, 2 adultes et 5 enfants : refus (5 places pour 4) |
+| 3 | R4 | Limite de durée | Un séjour peut durer jusqu’à 30 nuits | Baobab : 30 nuits acceptées, 31 refusées |
+| 4 | R2 | Arrivée le jour d’un départ | Le jour du départ est exclu du séjour précédent | Ylang, arrivée le 16/01/2027 : acceptée après le départ du 16 janvier |
+| 5 | R2 | Arrivée le jour de la réouverture | La date de fin d’une fermeture est le premier jour disponible | Vanille du 2 au 4 mars : refusée ; du 8 au 10 mars : acceptée |
+| 6 | R5 | Haute saison à cheval sur deux années | Le 5 janvier est encore en haute saison ; le 6 janvier passe en basse saison | 5 janvier : 150 % ; 6 janvier : 100 % |
+| 7 | R7 | Séjour du 20 au 24 décembre 2027 | Le départ le 24 exclut la nuit du 24. Le minimum est de 3 nuits en haute saison. | Vanille avec 2 adultes : 4 nuits acceptées dans le devis. |
+| 8 | R8–R10 | Faly a 5 séjours terminés, mais le séjour demandé dure 7 nuits en basse saison | La fidélité à 8 % ne se cumule pas avec la remise de durée à 10 % ; seule la remise de durée est appliquée. Toute nuit haute saison exclut la fidélité. | Tests CLI : Faly à 7 nuits = durée 10 % ; Faly à 5 nuits en basse saison = fidélité 8 % ; Faly à 5 nuits avec haute saison = aucune remise fidélité. |
+| 9 | R9 | Une réservation terminée est enregistrée sans courriel | Un courriel vide n’identifie personne et ne doit pas transmettre de remise fidélité à un autre client sans courriel. | Test SQLite en mémoire : une réservation confirmée sans courriel est exclue du compteur ; les comptes Rakoto et Faly restent inchangés. |
+
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
