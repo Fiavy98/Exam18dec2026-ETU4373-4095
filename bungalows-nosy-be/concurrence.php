@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+use Bungalows\Disponibilite;
+
+require __DIR__ . '/vendor/autoload.php';
+
 $fichier = tempnam(sys_get_temp_dir(), 'bungalows-concurrence-');
 if ($fichier === false) {
     throw new RuntimeException('Impossible de créer la base SQLite temporaire.');
@@ -21,7 +25,49 @@ try {
     $connexion2 = new PDO($dsn, options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $connexion2->exec('PRAGMA foreign_keys = ON');
 
-    echo "Base temporaire prête ; deux connexions PDO distinctes sont ouvertes.\n";
+    $arrivee = '2027-04-10';
+    $depart = '2027-04-13';
+    $libre1 = Disponibilite::estDisponible($connexion1, 1, $arrivee, $depart);
+    $libre2 = Disponibilite::estDisponible($connexion2, 1, $arrivee, $depart);
+
+    if (!$libre1 || !$libre2) {
+        throw new RuntimeException('Les deux connexions devaient lire le séjour comme libre.');
+    }
+
+    echo "Sans verrou : les deux connexions lisent le séjour comme libre.\n";
+
+    $inserer = static function (PDO $db, string $nom) use ($arrivee, $depart): void {
+        $requete = $db->prepare(
+            "INSERT INTO reservation
+                (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants,
+                 statut, net, taxe, verse, cree_le)
+             VALUES (1, :nom, :email, :arrivee, :depart, 1, 0,
+                     'CONFIRMEE', 300000, 0, 90000, '2026-12-18')"
+        );
+        $requete->execute([
+            'nom' => $nom,
+            'email' => strtolower(str_replace(' ', '.', $nom)) . '@test.invalid',
+            'arrivee' => $arrivee,
+            'depart' => $depart,
+        ]);
+    };
+
+    $inserer($connexion1, 'Client A');
+    $inserer($connexion2, 'Client B');
+
+    $requete = $connexion1->prepare(
+        "SELECT COUNT(*) FROM reservation
+         WHERE id_bungalow = 1 AND statut = 'CONFIRMEE'
+           AND arrivee < :depart AND depart > :arrivee"
+    );
+    $requete->execute(['depart' => $depart, 'arrivee' => $arrivee]);
+    $nombre = (int) $requete->fetchColumn();
+
+    if ($nombre !== 2) {
+        throw new RuntimeException("Deux réservations étaient attendues, obtenu : $nombre.");
+    }
+
+    echo "Sans verrou : $nombre réservations confirmées occupent les mêmes nuits.\n";
 } finally {
     $connexion1 = null;
     $connexion2 = null;
