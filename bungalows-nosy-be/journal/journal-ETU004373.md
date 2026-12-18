@@ -34,6 +34,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 15 | 18/12 15h46 | 3 | Préparation de la base temporaire pour la preuve de concurrence (3.3) | | Schéma minimal initialisé ; deux connexions PDO ouvertes sur le même fichier | Première étape ; scénarios de concurrence à ajouter |
 | 16 | 18/12 15h57 | 3 | Scénario sans verrou de la preuve de concurrence (3.3) | `c2b7a60` | Deux connexions lisent « libre », puis deux réservations concurrentes sont insérées | Script exécuté deux fois ; 2 réservations constatées à chaque exécution |
 | 17 | 18/12 16h06 | 3 | Scénario avec verrou de la preuve de concurrence (3.3) | `37c3ff4` | Le second client est bloqué, puis son nouvel essai voit l’occupation ; une réservation confirmée reste | Deux exécutions réussies ; comptes finaux 2 puis 1 |
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
@@ -42,7 +43,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `9582370` | Validation R1/R3/R4 relue : dates contrôlées avant calcul, capacité des enfants arrondie au supérieur et limite de 30 nuits appliquée ; pas de correction relevée. | Aucune correction requise |
 | 2 | `9582370` | Première relecture effectuée avant l’ajout de R5 à R7. Les contributions tarifaires sont désormais réunies sur `dev`. | En attente |
-| 3 | | | |
+| 3 | `86644b8` | Annulation relue : calcul sur le net et le versement enregistrés ; mise à jour SQL paramétrée et limitée à `CONFIRMEE`, seconde annulation refusée. Eddy rapporte 15 essais HTTP/SQLite et un créneau libéré. | Aucune correction requise |
 
 ## Étiquettes de fin de niveau posées par moi
 
