@@ -8,6 +8,101 @@ use PDO;
 /** Calculs de remise, taxe et acompte du devis. */
 final class Devis
 {
+    /** Valide la demande, contrôle disponibilité/minimum et calcule tous les montants. */
+    public static function calculerComplet(PDO $db, array $demande, string $jour): array
+    {
+        $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
+        $requete->execute(['id' => (int) $demande['id_bungalow']]);
+        $bungalow = $requete->fetch();
+        $erreurs = [];
+        $tarification = null;
+
+        if ($bungalow === false) {
+            $erreurs[] = 'Le bungalow demandé n’existe pas.';
+        } else {
+            $erreurs = ValidationDemande::valider(
+                (string) $demande['arrivee'],
+                (string) $demande['depart'],
+                $jour,
+                (int) $demande['adultes'],
+                (int) $demande['enfants'],
+                (int) $bungalow['capacite']
+            );
+
+            if ($erreurs === []) {
+                if (!Disponibilite::estDisponible(
+                    $db,
+                    (int) $demande['id_bungalow'],
+                    (string) $demande['arrivee'],
+                    (string) $demande['depart']
+                )) {
+                    $erreurs[] = 'Ce bungalow n’est pas disponible pour ces dates.';
+                }
+
+                $tarification = TarificationNuits::calculer(
+                    (int) $bungalow['prix_base'],
+                    (string) $demande['arrivee'],
+                    (string) $demande['depart']
+                );
+                if ($tarification['nuits'] < $tarification['minimum']) {
+                    $erreurs[] = 'Le séjour doit durer au moins ' . $tarification['minimum'] . ' nuits pour ces dates.';
+                }
+            }
+        }
+
+        if ($erreurs !== [] || $tarification === null) {
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'montants' => null,
+            ];
+        }
+
+        $remise = self::calculerRemise(
+            $db,
+            (string) $demande['email'],
+            $jour,
+            $tarification['nuits'],
+            $tarification['sous_total'],
+            $tarification['haute_saison']
+        );
+        $totaux = self::calculerTotaux(
+            (int) $demande['adultes'],
+            $tarification['nuits'],
+            $remise['net'],
+            (string) $demande['arrivee'],
+            $jour
+        );
+
+        return [
+            'erreurs' => [],
+            'lignes' => [
+                ['Nombre de nuits', $tarification['nuits'] . ' nuits'],
+                ['Sous-total', $tarification['sous_total']],
+                ['Remise ' . $remise['type'] . ' (' . $remise['pourcentage'] . ' %)', $remise['montant']],
+                ['Net', $remise['net']],
+                ['Taxe de séjour (sur place)', $totaux['taxe']],
+                ['Total', $totaux['total']],
+                ['Acompte', $totaux['acompte']],
+            ],
+            'detail' => $tarification['detail'],
+            'montants' => [
+                'nuits' => $tarification['nuits'],
+                'sous_total' => $tarification['sous_total'],
+                'remise' => $remise['montant'],
+                'type_remise' => $remise['type'],
+                'pourcentage_remise' => $remise['pourcentage'],
+                'net' => $remise['net'],
+                'taxe' => $totaux['taxe'],
+                'total' => $totaux['total'],
+                'acompte' => $totaux['acompte'],
+                'haute_saison' => $tarification['haute_saison'],
+                'coefficient_arrivee' => $tarification['coefficient_arrivee'],
+            ],
+        ];
+    }
+
     /** Normalise un courriel pour son enregistrement ou sa recherche. */
     public static function normaliserEmail(string $email): string
     {
