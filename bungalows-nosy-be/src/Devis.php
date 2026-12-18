@@ -194,6 +194,9 @@ final class Devis
         if ($net < 0) {
             throw new \InvalidArgumentException('Le net doit être positif ou nul.');
         }
+        if (Dates::lire($arrivee) === null || Dates::lire($jour) === null) {
+            throw new \InvalidArgumentException('La date d’arrivée ou le jour simulé est invalide.');
+        }
 
         if (Dates::ecartJours($jour, $arrivee) < 7) {
             return $net;
