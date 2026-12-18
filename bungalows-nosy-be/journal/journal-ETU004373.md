@@ -29,7 +29,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 9 | 18/12 14h29 | 2 | Validation défensive des dates tarifées | `375ebec` | Garde ajoutée contre dates invalides et séjour inversé ; test ciblé non exécuté | Sécurise l’appel direct à la tarification |
 | 10 | 18/12 14h35 | 2 | Validation des dates de l’acompte (R12) | `962fbb8`| Seuils 6/7 jours inchangés ; dates invalides refusées proprement | `php -l` et tests ciblés réussis |
 | 11 | 18/12 14h55 | 2 | Courriel vide et remise de fidélité (R9) | `85e3d62`| Courriel vide ignoré ; départ au jour simulé inclus, futur/annulé exclus ; casse/espaces ignorés | Tests SQLite en mémoire réussis |
-| 12 | 18/12 15h16 | 3 | Route `POST /reserver` (3.2) | | Vanille réservée ; même demande refusée au second envoi | Essai HTTP local ; réservation de test supprimée |
+| 12 | 18/12 15h16 | 3 | Route `POST /reserver` (3.2) | `7533295` | Vanille réservée ; même demande refusée au second envoi | Essai HTTP local ; réservation de test supprimée |
+| 13 | 18/12 15h21 | 3 | Bouton de réservation après devis valide (3.2) | | Devis valide : bouton affiché ; capacité dépassée : bouton absent | Essais HTTP locaux réussis |
 
 ## Relectures croisées
 

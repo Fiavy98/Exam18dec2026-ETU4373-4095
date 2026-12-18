@@ -59,7 +59,7 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
     $devis = Devis::calculerComplet($db, $saisie, $jour);
-    $resultat = $devis + ['reservable' => false];
+    $resultat = $devis + ['reservable' => $devis['erreurs'] === []];
 
     page(['saisie' => $saisie, 'jour' => $jour, 'resultat' => $resultat]);
 });
