@@ -5,7 +5,9 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\TarificationNuits;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -76,20 +78,66 @@ Flight::route('POST /devis', function (): void {
             (int) $bungalow['capacite']
         );
 
-        // Ne pas interroger la disponibilité tant que les données ne sont pas valides.
-        if ($erreurs === [] && !Disponibilite::estDisponible(
-            $db,
-            $saisie['id_bungalow'],
-            $saisie['arrivee'],
-            $saisie['depart']
-        )) {
-            $erreurs[] = 'Ce bungalow n’est pas disponible pour ces dates.';
+        // Les deux contrôles sont évalués après validation pour afficher tous leurs refus.
+        if ($erreurs === []) {
+            if (!Disponibilite::estDisponible(
+                $db,
+                $saisie['id_bungalow'],
+                $saisie['arrivee'],
+                $saisie['depart']
+            )) {
+                $erreurs[] = 'Ce bungalow n’est pas disponible pour ces dates.';
+            }
+
+            $prixBase = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
+            $prixBase->execute(['id' => $saisie['id_bungalow']]);
+            $tarification = TarificationNuits::calculer(
+                (int) $prixBase->fetchColumn(),
+                $saisie['arrivee'],
+                $saisie['depart']
+            );
+
+            if ($tarification['nuits'] < $tarification['minimum']) {
+                $erreurs[] = 'Le séjour doit durer au moins ' . $tarification['minimum'] . ' nuits pour ces dates.';
+            }
         }
+    }
+
+    $lignes = [];
+    $detail = [];
+    if ($erreurs === [] && isset($tarification)) {
+        $remise = Devis::calculerRemise(
+            $db,
+            $saisie['email'],
+            $jour,
+            $tarification['nuits'],
+            $tarification['sous_total'],
+            $tarification['haute_saison']
+        );
+        $totaux = Devis::calculerTotaux(
+            $saisie['adultes'],
+            $tarification['nuits'],
+            $remise['net'],
+            $saisie['arrivee'],
+            $jour
+        );
+
+        $lignes = [
+            ['Nombre de nuits', $tarification['nuits'] . ' nuits'],
+            ['Sous-total', $tarification['sous_total']],
+            ['Remise ' . $remise['type'] . ' (' . $remise['pourcentage'] . ' %)', $remise['montant']],
+            ['Net', $remise['net']],
+            ['Taxe de séjour (sur place)', $totaux['taxe']],
+            ['Total', $totaux['total']],
+            ['Acompte', $totaux['acompte']],
+        ];
+        $detail = $tarification['detail'];
     }
 
     $resultat = [
         'erreurs' => $erreurs,
-        'lignes' => $erreurs === [] ? [['Demande', 'Demande acceptable']] : [],
+        'lignes' => $lignes,
+        'detail' => $detail,
         'reservable' => false,
     ];
 
