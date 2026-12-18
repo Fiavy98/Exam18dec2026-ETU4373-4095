@@ -21,7 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 11h58 | 1 | Validation des dates (R1) | `20a7640` | 30 février et format incomplet refusés ; départ égal à l’arrivée et arrivée passée refusés ; arrivée le jour même acceptée | Tests directs de ValidationDemande |
 | 3 | 18/12 12h11 | 1 | Capacité, adulte et durée (R3, R4) | `9582370` | Vanille 2/4 acceptée, 2/5 refusée ; 30 nuits acceptées, 31 refusées ; trois refus cumulés | Une date invalide produit un seul message |
 | 4 | 18/12 12h25 | 1 | Intégration de la validation et de la disponibilité dans `POST /devis` | `fb7e2ee` | 23 requêtes HTTP réussies : demande acceptable, saisie conservée, dates invalides, capacité, durée, occupation, fermeture et réouverture | Contrôle de disponibilité intégré depuis le commit `0dd4719` de Fiavy98. |
-| 5 | 18/12 12h36 | 2 | Détermination des saisons (R5) | `59f3f21` | Vérification automatisée des 731 dates de 2027 et 2028, dont les bornes de saison et le passage au Nouvel An | Retourne 100, 120 ou 150 selon la nuit. |
+| 5 | 18/12 [12h41] | 2 | Détermination des saisons (R5) | [59f3f21] | 14 dates limites vérifiées, dont 14/15 juillet, 5/6 janvier et le passage au Nouvel An | Les bornes de chaque saison sont incluses |
+| 6 | 18/12 12h59 | 2 | Prix des nuits et majoration du week-end (R6) | `2596b7b` | Vanille 4→7 février : 612 000 Ar ; vendredi 16 juillet : 324 000 Ar ; base de 1 Ar en haute saison : 2 Ar | Le sous-total additionne les prix arrondis de chaque nuit |
 
 ## Relectures croisées
 

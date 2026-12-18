@@ -24,6 +24,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 12h11 | ChatGPT / GPT Luna | Aide au code et aux tests de R3/R4 | Gardée | Ajout de `valider()` à la classe existante | Capacité de Vanille, 30 et 31 nuits, cumul des refus et priorité de la date invalide | `9582370` |
 | 5 | 12h25 | ChatGPT / GPT Luna | Aide à l’intégration de la route `POST /devis` | Gardée | Branchement des classes de validation et de disponibilité dans `public/index.php` | 23 cas HTTP vérifiés, dont les frontières des réservations et de la fermeture | `fb7e2ee` |
 | 6 | 12h46 | ChatGPT / GPT Luna | Aide au code et aux essais des saisons (R5) | Gardée | Ajout de `coefficientSaison()` dans `src/TarificationNuits.php` | Vérification automatisée des 731 dates de 2027 et 2028 | `59f3f21` |
+| 7 | 12h59 | ChatGPT | Aide au calcul du prix des nuits et de la majoration du week-end (R6) | Gardée | Ajout de `calculerNuits()`, du détail par nuit, du sous-total et de l’indicateur de haute saison | Six scénarios vérifiés, dont vendredi et samedi, le dimanche, un séjour à cheval sur deux années et l’arrondi à l’ariary | `2596b7b` |
 
 ## Bilan personnel (trois à cinq lignes)
 

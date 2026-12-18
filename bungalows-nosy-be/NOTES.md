@@ -16,7 +16,7 @@
 - `ValidationDemande` vérifie les dates par rapport au jour simulé, puis la durée, le nombre minimal d’adultes et la capacité du bungalow.
 - `Disponibilite` compte en SQLite les nuits en conflit avec une réservation confirmée ou une fermeture du bungalow.
 - `POST /devis` valide la demande, contrôle la disponibilité si elle est valide, puis affiche les refus ou le message « Demande acceptable ».
-- `TarificationNuits` détermine le coefficient de saison de chaque nuit à partir de son mois et de son jour.
+- `TarificationNuits` détermine la saison de chaque nuit, applique la majoration du vendredi et du samedi, puis retourne le détail, le sous-total et l’indicateur de haute saison.
 
 ## Cas limites repérés (au moins 5)
 

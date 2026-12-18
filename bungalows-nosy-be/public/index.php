@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\ValidationDemande;
+use Bungalows\TarificationNuits;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -60,10 +61,12 @@ Flight::route('POST /devis', function (): void {
     $depart = $saisie['depart'];
 
     $erreurs = ValidationDemande::validerDates($arrivee, $depart, $jour);
+    $lignes = [];
+    $detail = [];
 
     if ($erreurs === []) {
         $db = Base::ouvrir();
-        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
         $requete->execute(['id' => $saisie['id_bungalow']]);
         $bungalow = $requete->fetch();
 
@@ -79,20 +82,45 @@ Flight::route('POST /devis', function (): void {
                 (int) $bungalow['capacite']
             );
 
-            if ($erreurs === [] && !Disponibilite::estDisponible(
-                $db,
-                $saisie['id_bungalow'],
-                $arrivee,
-                $depart
-            )) {
-                $erreurs[] = 'Le bungalow est indisponible pour ces dates.';
+                      if ($erreurs === []) {
+                $tarif = TarificationNuits::calculerNuits(
+                    (int) $bungalow['prix_base'],
+                    $arrivee,
+                    $depart
+                );
+
+                if ($tarif['nuits'] < $tarif['minimum']) {
+                    $erreurs[] = 'Séjour de ' . $tarif['minimum'] . ' nuits minimum.';
+                }
+
+                if (!Disponibilite::estDisponible(
+                    $db,
+                    $saisie['id_bungalow'],
+                    $arrivee,
+                    $depart
+                )) {
+                    $erreurs[] = 'Le bungalow est indisponible pour ces dates.';
+                }
+
+                if ($erreurs === []) {
+                    $lignes = [
+                        ['Nombre de nuits', $tarif['nuits'] . ' nuits'],
+                        ['Sous-total des nuits', $tarif['sous_total']],
+                    ];
+                    $detail = $tarif['detail'];
+                }
             }
         }
     }
 
     page([
         'saisie' => $saisie,
-        'resultat' => ['erreurs' => $erreurs, 'reservable' => false],
+                'resultat' => [
+            'erreurs' => $erreurs,
+            'lignes' => $lignes,
+            'detail' => $detail,
+            'reservable' => false,
+        ],
         'message' => $erreurs === []
             ? ['type' => 'ok', 'texte' => 'Demande acceptable.']
             : null,
