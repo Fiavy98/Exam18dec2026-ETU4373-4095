@@ -112,6 +112,11 @@ final class Devis
     /** Compte les séjours confirmés terminés au jour simulé. */
     public static function compterSejoursTermines(PDO $db, string $email, string $jour): int
     {
+        $emailNormalise = self::normaliserEmail($email);
+        if ($emailNormalise === '') {
+            return 0;
+        }
+
         $requete = $db->prepare(
             "SELECT COUNT(*)
                FROM reservation
@@ -120,7 +125,7 @@ final class Devis
                 AND depart <= :jour"
         );
         $requete->execute([
-            'email' => self::normaliserEmail($email),
+            'email' => $emailNormalise,
             'jour' => $jour,
         ]);
 
