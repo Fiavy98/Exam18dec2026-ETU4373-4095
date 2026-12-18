@@ -6,8 +6,8 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
-use Bungalows\ValidationDemande;
 use Bungalows\TarificationNuits;
+use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -82,7 +82,7 @@ Flight::route('POST /devis', function (): void {
                 (int) $bungalow['capacite']
             );
 
-                      if ($erreurs === []) {
+            if ($erreurs === []) {
                 $tarif = TarificationNuits::calculerNuits(
                     (int) $bungalow['prix_base'],
                     $arrivee,
@@ -115,7 +115,7 @@ Flight::route('POST /devis', function (): void {
 
     page([
         'saisie' => $saisie,
-                'resultat' => [
+        'resultat' => [
             'erreurs' => $erreurs,
             'lignes' => $lignes,
             'detail' => $detail,
