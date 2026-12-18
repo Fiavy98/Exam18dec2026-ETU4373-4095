@@ -18,7 +18,14 @@ final class Devis
         $tarification = null;
 
         if ($bungalow === false) {
-            $erreurs[] = 'Le bungalow demandé n’existe pas.';
+            $erreurs = ValidationDemande::validerDates(
+                (string) $demande['arrivee'],
+                (string) $demande['depart'],
+                $jour
+            );
+            if ($erreurs === []) {
+                $erreurs[] = 'Le bungalow demandé n’existe pas.';
+            }
         } else {
             $erreurs = ValidationDemande::valider(
                 (string) $demande['arrivee'],
