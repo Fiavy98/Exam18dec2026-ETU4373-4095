@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAMAROHAJAINA Eddy Ammi Prospere
 **Numéro étudiant :** ETU4095
-**Binôme avec :**  ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
+**Binôme avec :** ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
 
 ## Mode d'emploi
 
@@ -17,10 +17,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 11h42 | 0 | Vérification du démarrage et préparation de mes journaux | À renseigner après le commit de documentation | PHP 8.2, PDO SQLite, dépendances Composer et accueil HTTP 200 avec Vanille et le 18/12/2026 | Les fichiers des deux étudiants existaient déjà dans `journal/`. Leur création figure dans `1061ba2`, au nom de Fiavy98. |
+| 2 | 18/12 11h58 | 1 | Validation des dates (R1) | `20a7640` | 30 février et format incomplet refusés ; départ égal à l’arrivée et arrivée passée refusés ; arrivée le jour même acceptée | Tests directs de ValidationDemande |
+| 3 | 18/12 12h11 | 1 | Capacité, adulte et durée (R3, R4) | `9582370` | Vanille 2/4 acceptée, 2/5 refusée ; 30 nuits acceptées, 31 refusées ; trois refus cumulés | Une date invalide produit un seul message |
 
 ## Relectures croisées
 

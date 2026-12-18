@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAMAROHAJAINA Eddy Ammi Prospere
 **Numéro étudiant :** ETU4095
-**Binôme avec :**  ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
+**Binôme avec :** ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
 
 ## Règle
 
@@ -18,10 +18,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h17 | ChatGPT / Codex | Analyser le projet et préparer les tâches, essais et étapes Git | Gardée pour le planning local | Préparation mise à jour selon les journaux déjà créés dans le dépôt | Comparaison avec le sujet et l'historique Git | `20a7640` (première tâche planifiée) |
+| 2 | 11h42 | ChatGPT / Codex | Vérifier la tâche 0 et préparer mes journaux sans commit | Gardée pour la préparation | Lignes d'exemple retirées et lignes de préparation ajoutées | Chemins du dossier `journal/` et auteurs des commits contrôlés. Accueil testé en HTTP 200. | À renseigner après le commit de documentation |
+| 3 | 11h58 | ChatGPT / Codex | Aide au code et aux essais de R1 | Gardée | Création de `ValidationDemande.php` avec réutilisation de `Dates::lire()` | Date inexistante, format incomplet, arrivée passée, départ égal à l’arrivée et arrivée le jour même | `20a7640` |
+| 4 | 12h11 | ChatGPT / Codex | Aide au code et aux tests de R3/R4 | Gardée | Ajout de `valider()` à la classe existante | Capacité de Vanille, 30 et 31 nuits, cumul des refus et priorité de la date invalide | `9582370` |
 
 ## Bilan personnel (trois à cinq lignes)
 
