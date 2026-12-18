@@ -31,6 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 12 | 18/12 15h16 | 3 | Route `POST /reserver` (3.2) | `7533295` | Vanille réservée ; même demande refusée au second envoi | Essai HTTP local ; réservation de test supprimée |
 | 13 | 18/12 15h21 | 3 | Bouton de réservation après devis valide (3.2) | `ed2f764` | Devis valide : bouton affiché ; capacité dépassée : bouton absent | Essais HTTP locaux réussis |
 | 14 | 18/12 15h40 | 3 | Vérification intégrée de la réservation et de l’annulation (3.2) | `0151bfe` | Montants recalculés ; doublon refusé ; réservation annulée puis créneau repris | Essais HTTP avec les routes de B et A ; séjour annulé exclu de la fidélité |
+| 15 | 18/12 15h46 | 3 | Préparation de la base temporaire pour la preuve de concurrence (3.3) | | Schéma minimal initialisé ; deux connexions PDO ouvertes sur le même fichier | Première étape ; scénarios de concurrence à ajouter |
 
 ## Relectures croisées
 
