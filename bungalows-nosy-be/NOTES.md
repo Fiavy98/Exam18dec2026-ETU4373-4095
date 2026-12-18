@@ -14,6 +14,8 @@
 ## Architecture choisie
 
 - `ValidationDemande` vérifie les dates par rapport au jour simulé, puis la durée, le nombre minimal d’adultes et la capacité du bungalow.
+- `Disponibilite` compte en SQLite les nuits en conflit avec une réservation confirmée ou une fermeture du bungalow.
+- `POST /devis` valide la demande, contrôle la disponibilité si elle est valide, puis affiche les refus ou le message « Demande acceptable ».
 
 ## Cas limites repérés (au moins 5)
 
@@ -22,6 +24,8 @@
 | 1 | R1 | Arrivée le jour simulé | Séjour accepté si le départ est strictement après l’arrivée | Jour et arrivée le 18/12/2026, départ le 19/12/2026 : OK |
 | 2 | R3 | Nombre impair d’enfants | Cinq enfants occupent trois places | Vanille, 2 adultes et 5 enfants : refus (5 places pour 4) |
 | 3 | R4 | Limite de durée | Un séjour peut durer jusqu’à 30 nuits | Baobab : 30 nuits acceptées, 31 refusées |
+| 4 | R2 | Arrivée le jour d’un départ | Le jour du départ est exclu du séjour précédent | Ylang, arrivée le 16/01/2027 : acceptée après le départ du 16 janvier |
+| 5 | R2 | Arrivée le jour de la réouverture | La date de fin d’une fermeture est le premier jour disponible | Vanille du 2 au 4 mars : refusée ; du 8 au 10 mars : acceptée |
 
 ## Table de décision de l'annulation
 
