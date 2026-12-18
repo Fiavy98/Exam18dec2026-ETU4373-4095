@@ -27,4 +27,28 @@ final class TarificationNuits
 
         return 100;
     }
+        public static function calculerNuits(int $prixBase, string $arrivee, string $depart): array
+    {
+        $detail = [];
+        $sousTotal = 0;
+        $hauteSaison = false;
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $saison = self::coefficientSaison($nuit);
+            $jourSemaine = (int) Dates::lire($nuit)->format('N');
+            $weekEnd = ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
+            $prix = intdiv($prixBase * $saison * $weekEnd + 5000, 10000);
+
+            $detail[] = [$nuit, $prix];
+            $sousTotal += $prix;
+            $hauteSaison = $hauteSaison || $saison === 150;
+        }
+
+        return [
+            'nuits' => count($detail),
+            'detail' => $detail,
+            'sous_total' => $sousTotal,
+            'haute_saison' => $hauteSaison,
+        ];
+    }
 }
