@@ -36,6 +36,9 @@ final class TarificationNuits
         if ($prixBase < 0) {
             throw new \InvalidArgumentException('Le prix de base doit être positif ou nul.');
         }
+        if (Dates::lire($arrivee) === null || Dates::lire($depart) === null || $depart <= $arrivee) {
+            throw new \InvalidArgumentException('Les dates du séjour sont invalides.');
+        }
 
         $detail = [];
         $sousTotal = 0;
