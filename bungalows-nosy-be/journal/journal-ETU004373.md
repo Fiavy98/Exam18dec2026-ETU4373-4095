@@ -17,10 +17,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | |18/12 11h15|0 |Initialisation du journal|`1061ba2`| | |
+| 1 | 18/12 11h15 | 0 | Initialisation du journal | `1061ba2` | | |
 | 2 | 18/12 11h25 |0|Initialisation du note |`3632893`| | |
-| 3 | 18/12 12h01 | 1 | Disponibilité (R2) | `0dd4719` | Chevauchement et fermeture refusés ; départ et réouverture libres ; réservation annulée et ID ignorés | Comptage des deux types de conflits dans un SELECT paramétré |o
+| 3 | 18/12 12h01 | 1 | Disponibilité (R2) | `0dd4719` | Chevauchement et fermeture refusés ; départ et réouverture libres ; réservation annulée et ID ignorés | Comptage des deux types de conflits dans un SELECT paramétré |
 | 4 | 18/12 12h29 | 1 | Disponibilité dans le devis et essais croisés | `7f4c2d1` | Séjour occupé refusé ; réouverture acceptée ; demande invalide refusée avant R2 | Réponses HTTP 200 pour les trois cas ; validation exécutée avant le contrôle R2|
 | 5 | 18/12 12h36 | 2 | Remises et fidélité (R8 à R10) | `4f024de` | Seuils de durée vérifiés ; fidélité appliquée en basse saison et exclue en haute saison | Tests SQLite en mémoire réussis|
 | 6 | 18/12 12h51 | 2 | Taxe et acompte (R11, R12) | `112fa55` | Taxe plafonnée après 7 nuits ; acompte testé à 6/7 jours, avec plafond et arrondi | Tests SQLite en mémoire réussis |
@@ -39,7 +38,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `9582370` | Validation R1/R3/R4 relue : dates contrôlées avant calcul, capacité des enfants arrondie au supérieur et limite de 30 nuits appliquée ; pas de correction relevée. | Aucune correction requise |
-| 2 | `9582370` | La branche `eddy` ne contient pas encore le code R5–R7 ; la relecture tarifaire reste à faire après son ajout. | En attente |
+| 2 | `9582370` | Première relecture effectuée avant l’ajout de R5 à R7. Les contributions tarifaires sont désormais réunies sur `dev`. | En attente |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
@@ -47,5 +46,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `1c68a2c` |
-| 2 | `niveau-2` | `0dc5a80` |    
+| 2 | `niveau-2` | `0dc5a80` |
 | 3 | `niveau-3` | |
