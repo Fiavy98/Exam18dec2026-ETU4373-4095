@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAMAROHAJAINA Eddy Ammi Prospere
+**Numéro étudiant :** ETU4095
+**Binôme avec :**  ANDRIAMITSINJO Maintso Fiavy Miroso (ETU4373)
 
 ## Mode d'emploi
 
