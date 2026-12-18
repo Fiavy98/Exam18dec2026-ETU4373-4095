@@ -27,8 +27,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7 | 18/12 13h05 | 2 | Devis complet et séjour minimal (R5 à R12) |`58ef578` | Scénarios de devis conformes ; minimum saisonnier et refus cumulés vérifiés | Calcul complet raccordé à `POST /devis` |
 | 8 | 18/12 13h24 | 3 | Réservation sous transaction (R15) |`d644745`| Réservation acceptée ; doublon et verrou refusés ; rollback suivi d’une nouvelle tentative réussie | `BEGIN IMMEDIATE` avant recalcul et insertion ; courriel normalisé |
 | 9 | 18/12 14h29 | 2 | Validation défensive des dates tarifées | `375ebec` | Garde ajoutée contre dates invalides et séjour inversé ; test ciblé non exécuté | Sécurise l’appel direct à la tarification |
-| 10 | 18/12 14h35 | 2 | Validation des dates de l’acompte (R12) | | Seuils 6/7 jours inchangés ; dates invalides refusées proprement | `php -l` et tests ciblés réussis |
-| 11 | 18/12 14h55 | 2 | Courriel vide et remise de fidélité (R9) | | Réservation sans courriel terminée ignorée pour la fidélité | Test SQLite en mémoire : compteur nul ; Rakoto/Faly restent corrects |
+| 10 | 18/12 14h35 | 2 | Validation des dates de l’acompte (R12) | `962fbb8`| Seuils 6/7 jours inchangés ; dates invalides refusées proprement | `php -l` et tests ciblés réussis |
+| 11 | 18/12 14h55 | 2 | Courriel vide et remise de fidélité (R9) | `85e3d62`| Courriel vide ignoré ; départ au jour simulé inclus, futur/annulé exclus ; casse/espaces ignorés | Tests SQLite en mémoire réussis |
 
 ## Relectures croisées
 
