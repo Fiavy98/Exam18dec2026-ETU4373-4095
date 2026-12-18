@@ -20,6 +20,10 @@
 - `Devis` assemble les validations, la disponibilité, le prix des nuits, les remises, la taxe et l’acompte.
 - `Annulation` calcule la pénalité, le remboursement et le reste dû à partir du net, du versement et de la saison de la nuit d’arrivée. La route `POST /annuler/@id` conserve la réservation et enregistre son statut annulé, les montants et la date.
 
+## Bonus B — déclencheur de chevauchement
+
+Le déclencheur `reservation_sans_chevauchement` bloque tout INSERT d’une réservation confirmée qui chevauche une réservation confirmée du même bungalow, avec l’erreur `CHEVAUCHEMENT`. Il protège l’écriture même si elle vient d’un INSERT direct ; la transaction `BEGIN IMMEDIATE` reste nécessaire pour grouper le contrôle de disponibilité, le calcul métier et l’insertion.
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
