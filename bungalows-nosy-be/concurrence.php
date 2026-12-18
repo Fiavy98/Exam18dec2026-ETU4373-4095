@@ -115,6 +115,7 @@ try {
 
     echo "Protégé : après le commit, l’occupation est détectée ; $nombre réservation confirmée.\n";
 } finally {
+    $requete = null;
     $connexion1 = null;
     $connexion2 = null;
     if (file_exists($fichier)) {
