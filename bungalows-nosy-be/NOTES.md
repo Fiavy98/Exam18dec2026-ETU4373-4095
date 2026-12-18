@@ -16,7 +16,7 @@
 - `ValidationDemande` vérifie les dates par rapport au jour simulé, puis la durée, le nombre minimal d’adultes et la capacité du bungalow.
 - `Disponibilite` compte en SQLite les nuits en conflit avec une réservation confirmée ou une fermeture du bungalow.
 - `POST /devis` valide la demande, contrôle la disponibilité si elle est valide, puis affiche les refus ou le message « Demande acceptable ».
-- `TarificationNuits` détermine la saison de chaque nuit, applique la majoration du vendredi et du samedi, puis retourne le détail, le sous-total et l’indicateur de haute saison.
+- `TarificationNuits` détermine la saison de chaque nuit, applique la majoration du vendredi et du samedi, puis retourne le détail, le sous-total, l’indicateur de haute saison et la durée minimale.
 
 ## Cas limites repérés (au moins 5)
 
@@ -28,12 +28,20 @@
 | 4 | R2 | Arrivée le jour d’un départ | Le jour du départ est exclu du séjour précédent | Ylang, arrivée le 16/01/2027 : acceptée après le départ du 16 janvier |
 | 5 | R2 | Arrivée le jour de la réouverture | La date de fin d’une fermeture est le premier jour disponible | Vanille du 2 au 4 mars : refusée ; du 8 au 10 mars : acceptée |
 | 6 | R5 | Haute saison à cheval sur deux années | Le 5 janvier est encore en haute saison ; le 6 janvier passe en basse saison | 5 janvier : 150 % ; 6 janvier : 100 % |
+| 7 | R7 | Séjour du 20 au 24 décembre 2027 | Le départ le 24 exclut la nuit du 24. Le minimum est de 3 nuits en haute saison. | Vanille avec 2 adultes : 4 nuits acceptées dans le devis. |
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+La saison se détermine à partir de la nuit d’arrivée. Le nombre de jours se calcule de la date d’annulation à l’arrivée. Une valeur négative signifie que l’arrivée est passée.
+
+| Pénalité sur le net | Jours avant l’arrivée hors haute saison | Jours avant l’arrivée en haute saison |
+|---:|---|---|
+| 0 % | 14 et plus | 28 et plus |
+| 30 % | 7 à 13 | 14 à 27 |
+| 70 % | 2 à 6 | 4 à 13 |
+| 100 % | 0 ou 1, ou arrivée passée | 0 à 3, ou arrivée passée |
+
+Une annulation le jour du départ ou après est refusée. La pénalité est arrondie à l’ariary le plus proche, avec 0,5 arrondi vers le haut. Le remboursement vaut le maximum entre 0 et le montant versé moins la pénalité. Le reste dû vaut le maximum entre 0 et la pénalité moins le montant versé.
 
 ## Réponses aux questions
 

@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 12h25 | 1 | Intégration de la validation et de la disponibilité dans `POST /devis` | `fb7e2ee` | 23 requêtes HTTP réussies : demande acceptable, saisie conservée, dates invalides, capacité, durée, occupation, fermeture et réouverture | Contrôle de disponibilité intégré depuis le commit `0dd4719` de Fiavy98. |
 | 5 | 18/12 [12h41] | 2 | Détermination des saisons (R5) | [59f3f21] | 14 dates limites vérifiées, dont 14/15 juillet, 5/6 janvier et le passage au Nouvel An | Les bornes de chaque saison sont incluses |
 | 6 | 18/12 12h59 | 2 | Prix des nuits et majoration du week-end (R6) | `2596b7b` | Vanille 4→7 février : 612 000 Ar ; vendredi 16 juillet : 324 000 Ar ; base de 1 Ar en haute saison : 2 Ar | Le sous-total additionne les prix arrondis de chaque nuit |
+| 7 | 18/12 | 2 | Séjour minimal et détail des nuits (R7) | `ebe2fe9` | 10 essais HTTP réussis après correction, dont le refus pour 5 nuits à Noël, le refus pour 3 nuits en haute saison, le départ le 24 accepté, le sous-total de 612 000 Ar et le cumul des deux refus | Le minimum est initialisé à 1 nuit pour les séjours en basse ou moyenne saison. |
 
 ## Relectures croisées
 
